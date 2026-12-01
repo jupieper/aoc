@@ -10,15 +10,17 @@
 using namespace std;
 
 int main(){
+    // as we know our values are three wide integers
+    int m[1000]{0};
+
     // first hashmap to find all
-    unordered_map<int, int> map;
     ifstream MyFile("input.txt");
 
     string str;
     while(getline(MyFile, str)){
         if(!str.empty()){
             int i = stoi(str);
-            map[i] = map[i] + 1;
+            m[i]++;
         }
     }
 
@@ -26,8 +28,9 @@ int main(){
     // then priority queue with total of 4 values kept
     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> q; //by default max heap
 
-    for(auto& [key, cnt] : map){
-        q.push({cnt, key});
+    for(int i=0; i<1000; i++){
+        if(m[i]==0) continue;
+        q.push({m[i], i});
 
         if(q.size() > 3){
             q.pop();
